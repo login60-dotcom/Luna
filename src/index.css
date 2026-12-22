@@ -1,0 +1,336 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-luna-bg: var(--luna-bg);
+  --color-luna-surface: var(--luna-surface);
+  --color-luna-surface-muted: var(--luna-surface-muted);
+  --color-luna-border: var(--luna-border);
+  --color-luna-text: var(--luna-text);
+  --color-luna-text-muted: var(--luna-text-muted);
+  --color-luna-accent: var(--luna-accent);
+  --color-luna-accent-hover: var(--luna-accent-hover);
+  --color-luna-accent-soft: var(--luna-accent-soft);
+  --color-luna-secondary: var(--luna-secondary);
+  --color-luna-secondary-soft: var(--luna-secondary-soft);
+  --color-luna-period: var(--luna-period);
+  --color-luna-period-soft: var(--luna-period-soft);
+  --color-luna-fertile: var(--luna-fertile);
+  --color-luna-fertile-soft: var(--luna-fertile-soft);
+  --color-luna-ovulation: var(--luna-ovulation);
+}
+
+/* ============================================================
+   LUNA DESIGN SYSTEM — THEME TOKENS (60 / 30 / 10)
+   Default Palette: dusty-rose (Пудровая роза)
+   ============================================================ */
+
+:root,
+:root[data-palette="dusty-rose"] {
+  --luna-bg: #FAF6F6;
+  --luna-surface: #FFFFFF;
+  --luna-surface-muted: #F4ECEC;
+  --luna-border: rgba(74, 52, 60, 0.10);
+  --luna-text: #2A1E24;
+  --luna-text-muted: #6C5A62;
+
+  --luna-accent: #C0647D;
+  --luna-accent-hover: #A95069;
+  --luna-accent-soft: #F7E9ED;
+  --luna-accent-contrast: #FFFFFF;
+
+  --luna-secondary: #826BA8;
+  --luna-secondary-soft: #F1ECF7;
+
+  --luna-period: #C75672;
+  --luna-period-soft: #FBECEF;
+  --luna-fertile: #7C63A8;
+  --luna-fertile-soft: #F0EAF8;
+  --luna-ovulation: #654799;
+
+  --luna-shadow-soft: 0 10px 30px -18px rgba(74, 42, 54, 0.22);
+  --luna-ring-track: #EFE4E6;
+}
+
+:root[data-palette="lavender-mist"] {
+  --luna-bg: #F7F5FA;
+  --luna-surface: #FFFFFF;
+  --luna-surface-muted: #EEEAF4;
+  --luna-border: rgba(58, 46, 82, 0.10);
+  --luna-text: #241E30;
+  --luna-text-muted: #625874;
+
+  --luna-accent: #7D62A6;
+  --luna-accent-hover: #674C91;
+  --luna-accent-soft: #EFEAF7;
+  --luna-accent-contrast: #FFFFFF;
+
+  --luna-secondary: #BC7B95;
+  --luna-secondary-soft: #F8ECF1;
+
+  --luna-period: #C25E7A;
+  --luna-period-soft: #FAEDF1;
+  --luna-fertile: #7456A3;
+  --luna-fertile-soft: #EDE7F7;
+  --luna-ovulation: #563B84;
+
+  --luna-shadow-soft: 0 10px 30px -18px rgba(56, 38, 86, 0.22);
+  --luna-ring-track: #EAE3F2;
+}
+
+:root[data-palette="warm-peony"] {
+  --luna-bg: #FBF7F5;
+  --luna-surface: #FFFFFF;
+  --luna-surface-muted: #F4ECE8;
+  --luna-border: rgba(78, 52, 46, 0.10);
+  --luna-text: #2D201D;
+  --luna-text-muted: #6E5B56;
+
+  --luna-accent: #BC6B65;
+  --luna-accent-hover: #A45650;
+  --luna-accent-soft: #F8EAE8;
+  --luna-accent-contrast: #FFFFFF;
+
+  --luna-secondary: #758E85;
+  --luna-secondary-soft: #EBF1EE;
+
+  --luna-period: #C25861;
+  --luna-period-soft: #FAECEE;
+  --luna-fertile: #6A857C;
+  --luna-fertile-soft: #EAF1EE;
+  --luna-ovulation: #4D6C62;
+
+  --luna-shadow-soft: 0 10px 30px -18px rgba(82, 46, 40, 0.20);
+  --luna-ring-track: #F0E6E2;
+}
+
+:root[data-palette="nordic-sage"] {
+  --luna-bg: #F5F8F7;
+  --luna-surface: #FFFFFF;
+  --luna-surface-muted: #E9F0EE;
+  --luna-border: rgba(42, 62, 58, 0.10);
+  --luna-text: #1D2926;
+  --luna-text-muted: #536661;
+
+  --luna-accent: #548379;
+  --luna-accent-hover: #426C63;
+  --luna-accent-soft: #E7F1EF;
+  --luna-accent-contrast: #FFFFFF;
+
+  --luna-secondary: #B9778A;
+  --luna-secondary-soft: #F7ECEF;
+
+  --luna-period: #C0627A;
+  --luna-period-soft: #FAECF0;
+  --luna-fertile: #4E7E74;
+  --luna-fertile-soft: #E6F1EE;
+  --luna-ovulation: #36645B;
+
+  --luna-shadow-soft: 0 10px 30px -18px rgba(36, 62, 56, 0.20);
+  --luna-ring-track: #E3ECE9;
+}
+
+/* ============================================================
+   DARK MODE PALETTES
+   ============================================================ */
+
+.dark,
+.dark[data-palette="dusty-rose"] {
+  --luna-bg: #171216;
+  --luna-surface: #211A20;
+  --luna-surface-muted: #2B222A;
+  --luna-border: rgba(255, 232, 240, 0.10);
+  --luna-text: #F4ECEF;
+  --luna-text-muted: #B6A3AC;
+
+  --luna-accent: #D98199;
+  --luna-accent-hover: #E395AA;
+  --luna-accent-soft: rgba(217, 129, 153, 0.16);
+  --luna-accent-contrast: #1A1014;
+
+  --luna-secondary: #A995CE;
+  --luna-secondary-soft: rgba(169, 149, 206, 0.16);
+
+  --luna-period: #E0748F;
+  --luna-period-soft: rgba(224, 116, 143, 0.16);
+  --luna-fertile: #A690CF;
+  --luna-fertile-soft: rgba(166, 144, 207, 0.16);
+  --luna-ovulation: #C1ADE8;
+
+  --luna-shadow-soft: 0 14px 36px -20px rgba(0, 0, 0, 0.65);
+  --luna-ring-track: #342933;
+}
+
+.dark[data-palette="lavender-mist"] {
+  --luna-bg: #14111B;
+  --luna-surface: #1D1928;
+  --luna-surface-muted: #272235;
+  --luna-border: rgba(235, 224, 255, 0.10);
+  --luna-text: #F1EDF8;
+  --luna-text-muted: #ADA3C2;
+
+  --luna-accent: #A990D2;
+  --luna-accent-hover: #B9A3DD;
+  --luna-accent-soft: rgba(169, 144, 210, 0.17);
+  --luna-accent-contrast: #140F1F;
+
+  --luna-secondary: #D497AE;
+  --luna-secondary-soft: rgba(212, 151, 174, 0.16);
+
+  --luna-period: #DC7B96;
+  --luna-period-soft: rgba(220, 123, 150, 0.16);
+  --luna-fertile: #A389CF;
+  --luna-fertile-soft: rgba(163, 137, 207, 0.17);
+  --luna-ovulation: #C3B0EA;
+
+  --luna-shadow-soft: 0 14px 36px -20px rgba(0, 0, 0, 0.65);
+  --luna-ring-track: #302941;
+}
+
+.dark[data-palette="warm-peony"] {
+  --luna-bg: #181312;
+  --luna-surface: #231C1A;
+  --luna-surface-muted: #2E2522;
+  --luna-border: rgba(255, 232, 224, 0.10);
+  --luna-text: #F5ECE9;
+  --luna-text-muted: #B8A59E;
+
+  --luna-accent: #D98A84;
+  --luna-accent-hover: #E39E99;
+  --luna-accent-soft: rgba(217, 138, 132, 0.17);
+  --luna-accent-contrast: #1C1210;
+
+  --luna-secondary: #98B2A9;
+  --luna-secondary-soft: rgba(152, 178, 169, 0.16);
+
+  --luna-period: #DE7880;
+  --luna-period-soft: rgba(222, 120, 128, 0.16);
+  --luna-fertile: #91ACA2;
+  --luna-fertile-soft: rgba(145, 172, 162, 0.16);
+  --luna-ovulation: #B1CEC3;
+
+  --luna-shadow-soft: 0 14px 36px -20px rgba(0, 0, 0, 0.65);
+  --luna-ring-track: #382D2A;
+}
+
+.dark[data-palette="nordic-sage"] {
+  --luna-bg: #111615;
+  --luna-surface: #18201E;
+  --luna-surface-muted: #222C2A;
+  --luna-border: rgba(220, 242, 236, 0.10);
+  --luna-text: #EAF2F0;
+  --luna-text-muted: #9DB1AC;
+
+  --luna-accent: #7EB3A8;
+  --luna-accent-hover: #93C2B8;
+  --luna-accent-soft: rgba(126, 179, 168, 0.17);
+  --luna-accent-contrast: #0D1816;
+
+  --luna-secondary: #D493A5;
+  --luna-secondary-soft: rgba(212, 147, 165, 0.16);
+
+  --luna-period: #DC7C94;
+  --luna-period-soft: rgba(220, 124, 148, 0.16);
+  --luna-fertile: #7CAE9F;
+  --luna-fertile-soft: rgba(124, 174, 159, 0.16);
+  --luna-ovulation: #A0CFC2;
+
+  --luna-shadow-soft: 0 14px 36px -20px rgba(0, 0, 0, 0.65);
+  --luna-ring-track: #293633;
+}
+
+@layer base {
+  html {
+    background-color: var(--luna-bg);
+    color: var(--luna-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--luna-bg);
+    color: var(--luna-text);
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  .font-display {
+    text-wrap: balance;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--luna-accent);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.luna-card {
+  background-color: var(--luna-surface);
+  border: 1px solid var(--luna-border);
+  box-shadow: var(--luna-shadow-soft);
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.pl-safe {
+  padding-left: env(safe-area-inset-left, 0px);
+}
+
+.pr-safe {
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+@keyframes lunaFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.luna-fade-in {
+  animation: lunaFadeIn 190ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .luna-fade-in {
+    animation: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

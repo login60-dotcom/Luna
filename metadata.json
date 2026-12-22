@@ -1,0 +1,6 @@
+{
+  "name": "LUNA",
+  "description": "Персональное приватное приложение для отслеживания менструального цикла, самочувствия и женского здоровья.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
